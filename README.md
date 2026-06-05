@@ -2,7 +2,7 @@
 
 miniscope 数据处理本质上是在做一件事：从原始视频里找到可信的神经元，提取每个细胞的活动曲线，再把这些曲线和行为/事件打标时间对齐，判断哪些细胞在特定行为或事件前后有反应。
 
-你作为分析者**<u>只需要</u>**准备好三件事：
+你作为分析者<strong><u>只需要</u></strong>准备好三件事：
 
 1. miniscope 原始文件  
    最推荐是硬件导出的原始文件夹，里面通常有 `My_V4_Miniscope/0.avi`、`timeStamps.csv`、`metaData.json`。如果你已经手动导出成 TIFF，也可以继续处理。
@@ -53,22 +53,22 @@ git clone <skill_github_url> .opencode/skill/sunlab-miniscope-processing-skill
 你不需要自己跑下面这些步骤，只需要知道每一步什么时候需要你确认。
 
 1. 检查 rawdata  
-   AI 会自己找 `0.avi`、`timeStamps.csv`、`metaData.json` 或可用 TIFF。**<u>你只需要</u>**提供 rawdata 文件夹路径，并在动物编号、组别、recording 含义不清楚时帮它确认。
+   AI 会自己找 `0.avi`、`timeStamps.csv`、`metaData.json` 或可用 TIFF。<strong><u>你只需要</u></strong>提供 rawdata 文件夹路径，并在动物编号、组别、recording 含义不清楚时帮它确认。
 
 2. 整理 recording 登记表  
    AI 会自动生成每段 recording 的登记表，内部常叫 `session_manifest.csv`。这不是让你手动建表，只是为了避免把不同动物、组别或 recording 搞混。
 
 3. AVI/TIFF 转成 analysis TIFF，并自动裁掉黑边  
-   miniscope 视频常有黑边和圆形视野。AI 会调用脚本自动保留真正的显微镜视野，并生成 preview 图。**<u>你需要</u>**打开 preview，看视野有没有被裁掉、有没有把黑边或奇怪亮点当成主体。
+   miniscope 视频常有黑边和圆形视野。AI 会调用脚本自动保留真正的显微镜视野，并生成 preview 图。<strong><u>你需要</u></strong>打开 preview，看视野有没有被裁掉、有没有把黑边或奇怪亮点当成主体。
 
 4. 检查或安装 CaImAn  
    CaImAn 是后面校正视频抖动和运行 CNMF-E 的软件环境。大多数新电脑默认没有，AI 会先检查，没有就带你安装。
 
 5. motion correction 和 CNMF-E  
-   AI 会让 CNMF-E 从视频里找候选细胞，并输出细胞轮廓、校正后视野和活动曲线。**<u>你需要</u>**看 QC 图：视野是否稳定，细胞轮廓是否像真实细胞，accepted cell 数量是否离谱。
+   AI 会让 CNMF-E 从视频里找候选细胞，并输出细胞轮廓、校正后视野和活动曲线。<strong><u>你需要</u></strong>看 QC 图：视野是否稳定，细胞轮廓是否像真实细胞，accepted cell 数量是否离谱。
 
 6. 手动核实 ROI  
-   AI 会生成带编号的 ROI 图。**<u>你只需要</u>**告诉 AI 哪些编号明显不像细胞，比如边缘、血管、灰尘、重复块或奇怪背景。不要自己重新画 ROI；当前流程主要是 keep/drop。
+   AI 会生成带编号的 ROI 图。<strong><u>你只需要</u></strong>告诉 AI 哪些编号明显不像细胞，比如边缘、血管、灰尘、重复块或奇怪背景。不要自己重新画 ROI；当前流程主要是 keep/drop。
 
 7. 导出 accepted cell traces  
    AI 会只使用 CNMF-E 找到并经过人工核实保留的细胞活动曲线。不要为了省事回到原始视频像素上手动画 ROI 取亮度，那样很容易把运动、背景亮度、灰尘或边缘信号当成细胞活动。
@@ -87,13 +87,13 @@ git clone <skill_github_url> .opencode/skill/sunlab-miniscope-processing-skill
    记录每段视频对应哪只动物、哪个组别、哪个 recording、原始文件在哪里。它的意义是防止后面把动物、条件或视频段落弄混。
 
 2. analysis TIFF 和 preview 图  
-   analysis TIFF 是后面给 CNMF-E 用的视频文件；preview 图是给你检查裁剪是否正确。**<u>你需要</u>**确认显微镜视野没有被裁掉，也没有保留太多黑边。
+   analysis TIFF 是后面给 CNMF-E 用的视频文件；preview 图是给你检查裁剪是否正确。<strong><u>你需要</u></strong>确认显微镜视野没有被裁掉，也没有保留太多黑边。
 
 3. CNMF-E / motion correction QC 图  
-   这些图用来判断视频抖动有没有被校正、CNMF-E 找到的候选细胞是否合理。**<u>你需要</u>**看 accepted cells 数量和轮廓是否像真实细胞。
+   这些图用来判断视频抖动有没有被校正、CNMF-E 找到的候选细胞是否合理。<strong><u>你需要</u></strong>看 accepted cells 数量和轮廓是否像真实细胞。
 
 4. 带编号的 ROI 图和 ROI 核实表  
-   带编号的 ROI 图让你能直接说“删除 3、8、12”。**<u>你只需要</u>**指出明显不像细胞的编号和原因。
+   带编号的 ROI 图让你能直接说“删除 3、8、12”。<strong><u>你只需要</u></strong>指出明显不像细胞的编号和原因。
 
 5. accepted cell traces  
    这是人工核实后保留下来的细胞活动曲线，是后面 dF/F、z-score 和 auROC 的主要输入。
@@ -104,13 +104,13 @@ git clone <skill_github_url> .opencode/skill/sunlab-miniscope-processing-skill
 7. 最终报告  
    报告应写清楚用了哪些 recording、保留了多少细胞、删除了哪些 ROI、auROC 怎么设定、每类响应细胞有多少，以及哪些地方有风险或限制。
 
-有些结果可能**<u>需要你</u>**手动调整或补充：
+有些结果可能<strong><u>需要你</u></strong>手动调整或补充：
 
-- 行为/事件打标时间表不完整时，**<u>需要你</u>**补充标签含义或时间换算方式。
-- preview 裁剪不对时，**<u>需要你</u>**告诉 AI 哪里不对，让 AI 调整裁剪。
-- ROI 图里有明显假细胞时，**<u>需要你</u>**给出 ROI 编号。
-- auROC 前，**<u>需要你</u>**确认 baseline/response window、分类方式和阈值。
-- 如果你还想看额外分组、额外行为、额外图或其它下游分析，**<u>需要你</u>**直接告诉 AI。
+- 行为/事件打标时间表不完整时，<strong><u>需要你</u></strong>补充标签含义或时间换算方式。
+- preview 裁剪不对时，<strong><u>需要你</u></strong>告诉 AI 哪里不对，让 AI 调整裁剪。
+- ROI 图里有明显假细胞时，<strong><u>需要你</u></strong>给出 ROI 编号。
+- auROC 前，<strong><u>需要你</u></strong>确认 baseline/response window、分类方式和阈值。
+- 如果你还想看额外分组、额外行为、额外图或其它下游分析，<strong><u>需要你</u></strong>直接告诉 AI。
 
 ## 你什么时候必须停下来检查
 
