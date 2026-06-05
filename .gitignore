@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Never commit raw miniscope data or generated analysis outputs.
+acquisition/
+raw_tiff/
+upstream/
+results/
+docs/
+*.avi
+*.tif
+*.tiff
+*.hdf5
+*.npy
+*.png
+*.log
+*.xlsx
+*.xls

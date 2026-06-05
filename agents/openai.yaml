@@ -1,0 +1,7 @@
+interface:
+  display_name: "Sun Lab Miniscope Processing"
+  short_description: "Internal miniscope CNMF-E to auROC workflow"
+  default_prompt: "Use $sunlab-miniscope-processing-skill to first ask the analyst to describe the experiment design, then ask for the absolute rawdata folder path, inspect standard My_V4_Miniscope/0.avi exports or existing TIFF stacks, explain every step in plain biology-facing language, set up CaImAn if needed, run automatic FOV crop/CNMF-E, generate numbered ROI overlays for manual ROI curation, lock preprocessing choices, ask the analyst to state the auROC classification rule, produce trace/ROC/heatmap/pie plots with consistent style, provide image QC file paths for user inspection when using text-only DeepSeek, and proceed to auROC only after the user provides an absolute path to a readable event/behavior file with valid timebase information."
+
+policy:
+  allow_implicit_invocation: true
